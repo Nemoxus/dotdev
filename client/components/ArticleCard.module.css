@@ -108,7 +108,7 @@
   overflow: hidden;
 }
 
-/* ── Footer: Tags + Bookmark ──────── */
+/* ── Footer: Tags + Actions ───────── */
 .cardFooter {
   display: flex;
   align-items: center;
@@ -123,6 +123,13 @@
   gap: var(--space-1-5);
   flex: 1;
   min-width: 0;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
 }
 
 .tag {
@@ -169,6 +176,25 @@
   animation: bookmarkPop 0.4s ease;
 }
 
+/* ── Share Button ────────────────── */
+.shareBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.shareBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--accent-primary);
+}
 /* ── Responsive ──────────────────── */
 @media (max-width: 640px) {
   .card {

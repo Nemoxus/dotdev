@@ -145,3 +145,16 @@ export async function updatePreferences(data) {
 export async function fetchUserProfile() {
   return apiFetch('/users/profile');
 }
+
+/**
+ * React to an article
+ * @param {string} articleId
+ * @param {string} reaction - 'fire' | 'mindblown' | 'lightbulb' | 'eyes' | 'funny'
+ * @param {string} action - 'add' | 'remove'
+ */
+export async function reactToArticle(articleId, reaction, action = 'add') {
+  return apiFetch(`/articles/${articleId}/react`, {
+    method: 'POST',
+    body: JSON.stringify({ reaction, action }),
+  });
+}

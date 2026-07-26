@@ -78,6 +78,15 @@ const articleSchema = new mongoose.Schema(
       default: '',
     },
 
+    // User reactions (aggregate counts)
+    reactions: {
+      fire: { type: Number, default: 0 },
+      mindblown: { type: Number, default: 0 },
+      lightbulb: { type: Number, default: 0 },
+      eyes: { type: Number, default: 0 },
+      funny: { type: Number, default: 0 },
+    },
+
     // Timestamps
     publishedAt: {
       type: Date,

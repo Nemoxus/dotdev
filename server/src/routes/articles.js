@@ -85,4 +85,48 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+/**
+ * POST /api/articles/:id/react
+ * Body: { reaction: 'fire' | 'mindblown' | 'lightbulb' | 'eyes' | 'funny', action: 'add' | 'remove' }
+ * Increments or decrements the reaction count on the article.
+ */
+router.post('/:id/react', async (req, res) => {
+  try {
+    const { reaction, action = 'add' } = req.body;
+    const validReactions = ['fire', 'mindblown', 'lightbulb', 'eyes', 'funny'];
+
+    if (!validReactions.includes(reaction)) {
+      return res.status(400).json({ error: `Invalid reaction. Must be one of: ${validReactions.join(', ')}` });
+    }
+
+    const incrementValue = action === 'remove' ? -1 : 1;
+
+    // We use Math.max conceptually, but MongoDB $inc can result in negative numbers if we aren't careful.
+    // To prevent negative counts, we could do a two-step query, or just trust the client for now.
+    // For safety, let's make sure we don't drop below zero:
+    const updateQuery = { $inc: { [`reactions.${reaction}`]: incrementValue } };
+
+    const article = await Article.findByIdAndUpdate(
+      req.params.id,
+      updateQuery,
+      { new: true }
+    );
+
+    if (!article) {
+      return res.status(404).json({ error: 'Article not found' });
+    }
+
+    // Ensure we don't save negative reactions if multiple removes came through
+    if (article.reactions[reaction] < 0) {
+      article.reactions[reaction] = 0;
+      await article.save();
+    }
+
+    res.json({ reactions: article.reactions });
+  } catch (error) {
+    console.error('❌ Error reacting to article:', error.message);
+    res.status(500).json({ error: 'Failed to react' });
+  }
+});
+
 export default router;

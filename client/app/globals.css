@@ -405,6 +405,12 @@ p {
   padding-top: var(--navbar-height);
 }
 
+@media (min-width: 1025px) {
+  .app-layout {
+    padding-left: var(--sidebar-width);
+  }
+}
+
 .main-content {
   flex: 1;
   min-width: 0;

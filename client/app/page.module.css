@@ -1,5 +1,5 @@
 .feedContent {
-  padding-left: var(--sidebar-width);
+  max-width: 1200px;
 }
 
 .feedHeader {
@@ -23,6 +23,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .articleList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1536px) {
+  .articleList {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .loadMoreContainer {
@@ -47,7 +62,7 @@
 
 @media (max-width: 1024px) {
   .feedContent {
-    padding-left: 0;
+    max-width: 100%;
   }
 }
 

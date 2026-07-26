@@ -110,4 +110,26 @@ The application is fully functional locally! Next, we will polish any UI edges a
 
 ---
 
+## Step 4 — Feature Enhancements (Reactions & Social)
+**Date**: July 26, 2025
+**Status**: ✅ Complete
+
+### What was done:
+- Replaced emoji-based UI with beautiful Lucide-react icons in the Sidebar, EmptyStates, and Category headers.
+- Fixed a bug where `ai-ml` and `startups` slugs didn't match the backend, showing zero articles.
+- Added a custom blue outlined hexagon SVG as the app favicon.
+- **Added Reactions System**:
+  - Updated the MongoDB `Article` model to store aggregate reaction counts for 4 types: 🔥 (fire), 🤯 (mindblown), 💡 (insightful), and 👀 (watching).
+  - Built `POST /api/articles/:id/react` route for atomic `$inc` updates.
+  - Implemented the `Reactions` frontend component with optimistic UI updates and custom spring animations.
+- **Added Share functionality**:
+  - Implemented `ShareModal` component with a beautiful preview card of the article.
+  - Features 'Copy Link', 'Share to Twitter', and 'Share to LinkedIn' functionality.
+- Integrated both Reactions and the Share button directly into `ArticleCard`.
+
+### Next Steps:
+Continue implementing any desired priority suggestions from `CLAUDE.md`, or proceed to deployment on Render and Vercel.
+
+---
+
 <!-- Future entries will be appended below -->

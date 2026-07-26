@@ -11,7 +11,7 @@ const CATEGORY_KEYWORDS = {
     'diffusion', 'stable diffusion', 'midjourney', 'anthropic', 'claude',
     'gemini', 'copilot', 'tensorflow', 'pytorch', 'hugging face',
     'langchain', 'rag', 'fine-tuning', 'reinforcement learning',
-    'ml ', 'bert', 'embedding', 'vector database', 'autonomous',
+    'ml', 'bert', 'embedding', 'vector database', 'autonomous',
   ],
   webdev: [
     'react', 'vue', 'angular', 'svelte', 'next.js', 'nextjs', 'nuxt',
@@ -23,9 +23,9 @@ const CATEGORY_KEYWORDS = {
     'rest', 'graphql', 'websocket', 'browser', 'dom', 'pwa',
   ],
   startup: [
-    'startup', 'funding', 'venture capital', 'vc ', 'seed round',
+    'startup', 'funding', 'venture capital', 'vc', 'seed round',
     'series a', 'series b', 'ipo', 'valuation', 'unicorn',
-    'acquisition', 'merger', 'y combinator', 'yc ', 'techstars',
+    'acquisition', 'merger', 'y combinator', 'yc', 'techstars',
     'founder', 'co-founder', 'entrepreneur', 'pitch', 'investor',
     'raise', 'billion', 'million', 'market cap', 'revenue',
   ],
@@ -71,7 +71,12 @@ export function categorize(title = '', description = '') {
   for (const [category, keywords] of Object.entries(CATEGORY_KEYWORDS)) {
     scores[category] = 0;
     for (const keyword of keywords) {
-      if (text.includes(keyword)) {
+      // Use word boundaries to prevent partial matches (e.g. 'trailer' matching 'ai')
+      // Escape any special regex characters in the keyword
+      const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`\\b${escapedKeyword}\\b`);
+      
+      if (regex.test(text)) {
         scores[category]++;
       }
     }

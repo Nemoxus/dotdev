@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Hexagon, Code, Database, Server, Palette, Lock } from 'lucide-react';
+import { Hexagon, Code, Database, Server, Palette, Lock, User, ExternalLink } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 import styles from './page.module.css';
@@ -100,6 +100,25 @@ export default function AboutPage() {
                 <Code size={24} />
                 <span>Lucide Icons</span>
               </div>
+            </div>
+          </div>
+
+          <div className={styles.section}>
+            <h2>Creator</h2>
+            <p>
+              Designed and built by Shreejata Gupta.
+            </p>
+            <div style={{ marginTop: 'var(--space-4)' }}>
+              <a 
+                href="https://www.linkedin.com/in/shreejata-gupta-385055275/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className={styles.linkedinBtn}
+              >
+                <User size={16} />
+                <span>Connect on LinkedIn</span>
+                <ExternalLink size={14} style={{ marginLeft: 'var(--space-1)', opacity: 0.7 }} />
+              </a>
             </div>
           </div>
 
