@@ -1,0 +1,25 @@
+.toggle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-slow);
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.icon {
+  transition: color var(--transition-fast);
+}
+
+.placeholder {
+  width: 34px;
+  height: 34px;
+}

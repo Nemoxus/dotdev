@@ -1,0 +1,186 @@
+.card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.4s ease both;
+  position: relative;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ── Source Row ─────────────────────── */
+.sourceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  flex-wrap: wrap;
+}
+
+.sourceBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sourceName {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+
+.metaDot {
+  color: var(--text-tertiary);
+  user-select: none;
+}
+
+.metaTime {
+  color: var(--text-tertiary);
+}
+
+.metaScore {
+  color: var(--text-tertiary);
+}
+
+/* ── Title ─────────────────────────── */
+.title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--line-height-snug);
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  transition: color var(--transition-fast);
+}
+
+.title:hover {
+  color: var(--accent-primary);
+}
+
+.externalIcon {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+  position: relative;
+  top: 1px;
+}
+
+.title:hover .externalIcon {
+  opacity: 0.5;
+}
+
+/* ── Summary ───────────────────────── */
+.summary {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: var(--line-height-relaxed);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Footer: Tags + Bookmark ──────── */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+  flex: 1;
+  min-width: 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.tag:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* ── Bookmark Button ─────────────── */
+.bookmarkBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.bookmarkBtn:hover {
+  background-color: var(--bg-hover);
+  color: var(--accent-primary);
+}
+
+.bookmarkBtnActive {
+  color: var(--accent-primary);
+}
+
+.bookmarkAnimate {
+  animation: bookmarkPop 0.4s ease;
+}
+
+/* ── Responsive ──────────────────── */
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .title {
+    font-size: var(--font-size-base);
+  }
+
+  .summary {
+    font-size: var(--font-size-sm);
+    -webkit-line-clamp: 2;
+  }
+}

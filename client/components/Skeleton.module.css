@@ -1,0 +1,92 @@
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Source row */
+.sourceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sourceBadge {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.sourceText {
+  height: 12px;
+  width: 80px;
+}
+
+.metaText {
+  height: 12px;
+  width: 50px;
+}
+
+/* Title */
+.titleLine1 {
+  height: 18px;
+  width: 90%;
+}
+
+.titleLine2 {
+  height: 18px;
+  width: 65%;
+}
+
+/* Summary */
+.summaryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.summaryLine {
+  height: 14px;
+  width: 100%;
+}
+
+.summaryLineShort {
+  height: 14px;
+  width: 45%;
+}
+
+/* Tags */
+.tagsRow {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.tagPill {
+  height: 22px;
+  width: 64px;
+  border-radius: var(--radius-full);
+}
+
+.tagPillShort {
+  height: 22px;
+  width: 48px;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-4);
+  }
+}
